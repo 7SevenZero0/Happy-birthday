@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения! 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="confetti-container" id="confetti"></div>
+    
+    <header class="hero">
+        <div class="balloons">
+            <span class="balloon b1">🎈</span>
+            <span class="balloon b2">🎈</span>
+            <span class="balloon b3">🎈</span>
+            <span class="balloon b4">🎈</span>
+            <span class="balloon b5">🎈</span>
+        </div>
+        <h1 class="title">
+            <span class="highlight">С Днём Рождения!</span>
+        </h1>
+        <p class="subtitle">Дорогой(ая) <strong>Именинник</strong></p>
+        <div class="cake">🎂</div>
+    </header>
+
+    <section class="countdown-section">
+        <h2>До праздника осталось</h2>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <span class="countdown-value" id="days">00</span>
+                <span class="countdown-label">дней</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="hours">00</span>
+                <span class="countdown-label">часов</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="minutes">00</span>
+                <span class="countdown-label">минут</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="seconds">00</span>
+                <span class="countdown-label">секунд</span>
+            </div>
+        </div>
+        <p class="event-date">📅 15 марта 2026</p>
+    </section>
+
+    <section class="wishes">
+        <h2>Поздравляем!</h2>
+        <div class="wish-card">
+            <p>Пусть этот день будет полон счастья, смеха и радости! Желаем исполнения всех желаний, верных друзей и море позитивных эмоций!</p>
+        </div>
+        <button class="confetti-btn" id="moreConfetti">🎉 Ещё конфетти!</button>
+    </section>
+
+    <section class="event-info">
+        <h2>Информация о празднике</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="info-icon">📍</span>
+                <h3>Место</h3>
+                <p>Ресторан «Праздник»<br>ул. Примерная, д. 1</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🕐</span>
+                <h3>Время</h3>
+                <p>15 марта 2026<br>Начало в 19:00</p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🚗</span>
+                <h3>Как добраться</h3>
+                <p>Парковка у входа. Остановка «Центр» — 5 мин пешком.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="program-section">
+        <h2>Программа вечера</h2>
+        <div class="program-list">
+            <div class="program-item">
+                <span class="program-time">19:00</span>
+                <span class="program-text">Сбор гостей, фуршет</span>
+            </div>
+            <div class="program-item">
+                <span class="program-time">20:00</span>
+                <span class="program-text">Поздравления и тосты</span>
+            </div>
+            <div class="program-item">
+                <span class="program-time">21:00</span>
+                <span class="program-text">Торт и загадывание желаний</span>
+            </div>
+            <div class="program-item">
+                <span class="program-time">22:00</span>
+                <span class="program-text">Танцы и веселье до утра</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="friends-section">
+        <h2>Поздравления от друзей</h2>
+        <div class="friends-grid">
+            <blockquote class="friend-quote">«Ты — самый лучший друг! Счастья и успехов!»<cite>— Мария</cite></blockquote>
+            <blockquote class="friend-quote">«Праздник без тебя не праздник. Будь счастлива!»<cite>— Алексей</cite></blockquote>
+            <blockquote class="friend-quote">«Желаю море смеха и исполнения мечты!»<cite>— Анна</cite></blockquote>
+        </div>
+    </section>
+
+    <section class="photo-section">
+        <h2>Наш именинник</h2>
+        <div class="photo-placeholder">
+            <span>📸</span>
+            <p>Здесь может быть фото</p>
+        </div>
+    </section>
+
+    <section class="rsvp-section">
+        <h2>Подтверди участие</h2>
+        <p class="rsvp-text">Ждём тебя на празднике! Напиши нам, чтобы мы подготовили всё самое лучшее.</p>
+        <a href="https://wa.me/79001234567?text=Привет! Подтверждаю участие в ДР 🎉" class="rsvp-btn" target="_blank" rel="noopener">📱 Написать в WhatsApp</a>
+    </section>
+
+    <footer class="contact">
+        <p>С любовью от друзей ❤️</p>
+        <p class="small">Создано с заботой к особому дню</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

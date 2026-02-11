@@ -1,0 +1,483 @@
+/* === Переменные === */
+:root {
+    --gold: #f4c430;
+    --coral: #ff6b6b;
+    --peach: #ffb88c;
+    --cream: #fff5e6;
+    --deep-rose: #c44569;
+    --text-dark: #2d3436;
+}
+
+/* === Сброс и базовые стили === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe4ec 50%, #fff0f5 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* === Контейнер конфетти === */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* === Герой-секция === */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.balloons {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    right: 0;
+    height: 200px;
+}
+
+.balloon {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.b1 { left: 10%; animation-delay: 0s; }
+.b2 { left: 25%; animation-delay: 0.5s; }
+.b3 { left: 50%; animation-delay: 1s; transform: translateX(-50%); }
+.b4 { left: 75%; animation-delay: 1.5s; }
+.b5 { left: 90%; animation-delay: 2s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.title {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 700;
+    color: var(--deep-rose);
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.highlight {
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--coral));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.cake {
+    font-size: 5rem;
+    margin-top: 1rem;
+    animation: fadeInUp 1s ease-out 0.4s both, bounce 2s ease-in-out 1.5s infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* === Таймер === */
+.countdown-section {
+    background: linear-gradient(180deg, transparent, rgba(255, 107, 107, 0.1));
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.countdown-section h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: var(--deep-rose);
+    margin-bottom: 2rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-item {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(196, 69, 105, 0.2);
+    min-width: 100px;
+    transition: transform 0.3s;
+}
+
+.countdown-item:hover {
+    transform: scale(1.05);
+}
+
+.countdown-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--coral);
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+.event-date {
+    font-size: 1.2rem;
+    color: var(--deep-rose);
+}
+
+/* === Пожелания === */
+.wishes {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.wishes h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 2rem;
+}
+
+.wish-card {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(196, 69, 105, 0.15);
+    border-left: 5px solid var(--gold);
+}
+
+.wish-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.confetti-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--coral), var(--peach));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.confetti-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+/* === Фото === */
+.photo-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.photo-section h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 2rem;
+}
+
+.photo-placeholder {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(196, 69, 105, 0.2);
+    border: 4px solid var(--gold);
+}
+
+.photo-placeholder span {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.photo-placeholder p {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    opacity: 0.7;
+}
+
+/* Для замены на фото: раскомментируй в HTML и задай background-image */
+.photo-placeholder.photo-loaded {
+    background-size: cover;
+    background-position: center;
+}
+
+/* === Информация о празднике === */
+.event-info {
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, rgba(255, 107, 107, 0.05), transparent);
+}
+
+.event-info h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(196, 69, 105, 0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(196, 69, 105, 0.2);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.info-card h3 {
+    font-size: 1.1rem;
+    color: var(--deep-rose);
+    margin-bottom: 0.5rem;
+}
+
+.info-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* === Программа вечера === */
+.program-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.program-section h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 2rem;
+}
+
+.program-list {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.program-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(196, 69, 105, 0.1);
+}
+
+.program-time {
+    font-weight: 700;
+    color: var(--coral);
+    min-width: 50px;
+}
+
+.program-text {
+    text-align: left;
+}
+
+/* === Поздравления от друзей === */
+.friends-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(244, 196, 48, 0.1));
+}
+
+.friends-section h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.friends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.friend-quote {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(196, 69, 105, 0.1);
+    border-left: 4px solid var(--gold);
+    font-style: italic;
+}
+
+.friend-quote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--deep-rose);
+}
+
+/* === RSVP === */
+.rsvp-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.rsvp-section h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 1rem;
+}
+
+.rsvp-text {
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.rsvp-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rsvp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* === Футер === */
+.contact {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(244, 196, 48, 0.2));
+}
+
+.contact p {
+    font-size: 1.3rem;
+    color: var(--deep-rose);
+    margin-bottom: 0.5rem;
+}
+
+.contact .small {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* === Адаптивность === */
+@media (max-width: 600px) {
+    .balloon {
+        font-size: 1.8rem;
+    }
+    
+    .countdown {
+        gap: 1rem;
+    }
+    
+    .countdown-item {
+        padding: 1rem;
+        min-width: 70px;
+    }
+    
+    .countdown-value {
+        font-size: 1.8rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .friends-grid {
+        grid-template-columns: 1fr;
+    }
+}
